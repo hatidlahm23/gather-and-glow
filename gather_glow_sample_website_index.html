@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gather & Glow — Event Styling & Coordination</title>
+  <meta name="description" content="Gather & Glow: Elegant event planning and styling for weddings, birthdays, christenings and corporate events. We make every gathering shine.">
+  <style>
+    :root{--accent:#f7c948;--dark:#0f1724;--muted:#6b7280;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; color:var(--dark); background:#f6f8fb}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#fff 0,#fde7b6 100%);display:flex;align-items:center;justify-content:center;font-weight:700;color:#b05a00}
+    nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .hero h1{font-size:34px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--dark);color:#fff}
+    .btn-ghost{background:transparent;border:2px solid #e6e9ee;color:var(--dark)}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,36,0.06)}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}
+    .service h3{margin:8px 0 6px}
+    .packages table{width:100%;border-collapse:collapse}
+    .packages th,.packages td{padding:10px;border-bottom:1px solid #f1f3f6;text-align:left}
+    .faq{margin-top:18px}
+    footer{margin-top:40px;padding:24px 0;color:var(--muted);font-size:14px;text-align:center}
+    form input, form textarea{width:100%;padding:10px;border:1px solid #e6e9ee;border-radius:8px;margin-top:8px}
+    form button{margin-top:10px}
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.services{grid-template-columns:1fr 1fr}.hero img{display:none}}
+    @media (max-width:520px){.services{grid-template-columns:1fr}.hero h1{font-size:26px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">G&G</div>
+        <div>
+          <div style="font-weight:800">Gather & Glow</div>
+          <div style="font-size:12px;color:var(--muted)">Where every gathering shines</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Elegant styling & seamless coordination for weddings, birthdays, christenings and corporate events.</h1>
+        <p>Gather & Glow brings your vision to life with personalized themes, reliable planning and beautiful styling. Let us handle the details while you enjoy the moment.</p>
+        <div class="cta">
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Quote</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">View FAQs</button>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">Packages start from <strong>$700 AUD</strong>. Deposits from <strong>30%</strong> required to confirm bookings.</div>
+      </div>
+      <div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Book a Free Consultation</h3>
+          <p style="color:var(--muted);margin:0 0 12px">Tell us your event type and preferred date. We'll send a tailored quote within 24 hours.</p>
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <input type="text" id="name" placeholder="Your name" required>
+            <input type="email" id="email" placeholder="Email address" required>
+            <input type="text" id="eventType" placeholder="Event type (e.g. Wedding)" required>
+            <input type="text" id="date" placeholder="Preferred date (dd/mm/yyyy)">
+            <textarea id="notes" rows="3" placeholder="Any notes or budget range"></textarea>
+            <button class="btn btn-primary" type="submit">Send Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 style="margin-top:18px">Our Services</h2>
+      <div class="services">
+        <div class="card service">
+          <h3>Full Event Coordination</h3>
+          <div style="color:var(--muted);font-size:14px">Planning, supplier management, timeline creation and on-the-day coordination.</div>
+        </div>
+        <div class="card service">
+          <h3>Event Styling & Design</h3>
+          <div style="color:var(--muted);font-size:14px">Theme design, florals, backdrops, tablescapes and mood concept development.</div>
+        </div>
+        <div class="card service">
+          <h3>Hosting & Emcee</h3>
+          <div style="color:var(--muted);font-size:14px">Professional hosting tailored to your program and audience.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="packages">
+      <h2>Packages (AUD)</h2>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>Package</th><th>Price Range</th><th>Key Inclusions</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Birthday Bliss</td><td>$700 – $1,200</td><td>Backdrop, cake table styling, balloons, host</td></tr>
+            <tr><td>Christening Charm</td><td>$900 – $1,600</td><td>Venue décor, centerpieces, giveaways table</td></tr>
+            <tr><td>Debut Elegance</td><td>$1,500 – $3,000</td><td>Full styling, program hosting, lighting</td></tr>
+            <tr><td>Corporate Spark</td><td>$1,200 – $2,500</td><td>Stage styling, banners, table setups</td></tr>
+            <tr><td>Wedding Glow</td><td>$2,000 – $4,500</td><td>Full coordination, florals, stage, photo area</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="card">
+        <h4>What types of events do you handle?</h4>
+        <p style="color:var(--muted)">Weddings, birthdays, christenings, debuts, corporate events — from intimate gatherings to large celebrations.</p>
+        <h4>Do you offer styling only?</h4>
+        <p style="color:var(--muted)">Yes. Styling-only services are available if you already have a coordinator.</p>
+        <h4>How much is the deposit?</h4>
+        <p style="color:var(--muted)">We require a 30–50% deposit to confirm bookings. Final payment is usually due one week before the event.</p>
+        <h4>How early should I book?</h4>
+        <p style="color:var(--muted)">We recommend booking 2–3 months in advance for preferred dates and suppliers.</p>
+        <h4>How do I get a quote?</h4>
+        <p style="color:var(--muted)">Send a message via the contact form, email or call us with your event details and we'll reply within 24 hours.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:22px">
+      <h2>Contact</h2>
+      <div class="card" style="display:grid;grid-template-columns:1fr 320px;gap:18px">
+        <div>
+          <p style="color:var(--muted)">Email: hello@gatherandglow.au<br>Phone: +61 400 000 000<br>Based in: Melbourne, VIC (servicing nearby areas)</p>
+          <p style="color:var(--muted)">Follow us: @gatherandglow (Instagram) | Gather & Glow (Facebook)</p>
+        </div>
+        <div>
+          <strong>Quick Quote</strong>
+          <p style="color:var(--muted);font-size:14px;margin:6px 0">Need a fast estimate? Tell us event type and guest count.</p>
+          <form onsubmit="handleSubmit(event)">
+            <input type="text" placeholder="Name" required id="cname">
+            <input type="email" placeholder="Email" required id="cemail">
+            <input type="text" placeholder="Event type" id="cevent">
+            <input type="text" placeholder="Guest count" id="cguest">
+            <button class="btn btn-primary" type="submit">Request Quote</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Gather & Glow — All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function handleSubmit(e){
+      e.preventDefault();
+      alert('Thanks! Your request has been sent. We\'ll contact you within 24 hours.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
